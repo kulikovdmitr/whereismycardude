@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:15.3
+    container_name: whereismycar_db
+    restart: always
+    profiles: ["infra", "app"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: whereismycar
+    ports:
+      - "6432:5432"
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+      # - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  migrate:
+    image: migrate/migrate
+    container_name: migrate
+    volumes:
+      - ./migrations:/migrations
+    command: [
+      "-path", "/migrations/pg",
+      "-database", "postgres://postgres:postgres@db:5432/whereismycar?sslmode=disable",
+      "up"
+    ]
+    # depends_on:
+    #   db:
+    #     service_condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    container_name: whereismycar_app
+    restart: always
+    profiles: ["app"]
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/whereismycar

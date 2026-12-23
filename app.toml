@@ -1,0 +1,14 @@
+title = "Чат-бот по продаже автомобилей"
+version = 1.0
+
+dsn = "postgres://postgres:postgres@0.0.0.0:6432/whereismycar?sslmode=disable"
+TelegramToken = "1231252345325232342342123123"
+
+# [tokens]
+# TelegramToken = "3333333"
+
+# [databases.postgres]
+# dsn = "postgres://postgres:postgres@db:5432/whereismycar?sslmode=disable"
+# pool_size = 5
+# ssl = false
+# timeout_ms = 3000

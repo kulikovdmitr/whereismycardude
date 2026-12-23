@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: "Where is my car"
+  version: 1.0.0
+paths:
+  /ping:
+    get:
+      operationId: getPing
+      summary: "Проверка работы сервиса"
+      responses:
+        '200':
+          description: Успешный get-запрос
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    example: ok
