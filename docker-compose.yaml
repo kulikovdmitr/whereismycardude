@@ -12,11 +12,14 @@ services:
       - "6432:5432"
     volumes:
       - ./db_data:/var/lib/postgresql/data
-      # - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
 
   migrate:
     image: migrate/migrate
     container_name: migrate
+    profiles: ["infra", "app"]
+    depends_on:
+      - db
+    restart: on-failure
     volumes:
       - ./migrations:/migrations
     command: [
@@ -24,10 +27,6 @@ services:
       "-database", "postgres://postgres:postgres@db:5432/whereismycar?sslmode=disable",
       "up"
     ]
-    # depends_on:
-    #   db:
-    #     service_condition: service_healthy
-    restart: "no"
 
   app:
     build: .
@@ -36,5 +35,6 @@ services:
     profiles: ["app"]
     depends_on:
       - db
+      - migrate
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/whereismycar

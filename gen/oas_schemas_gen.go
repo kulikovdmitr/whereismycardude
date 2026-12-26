@@ -2,6 +2,27 @@
 
 package gen
 
+// Ref: #/components/schemas/Error
+type Error struct {
+	Message string `json:"message"`
+}
+
+// GetMessage returns the value of Message.
+func (s *Error) GetMessage() string {
+	return s.Message
+}
+
+// SetMessage sets the value of Message.
+func (s *Error) SetMessage(val string) {
+	s.Message = val
+}
+
+func (*Error) getListingsRes() {}
+
+type GetListingsOKApplicationJSON []Listing
+
+func (*GetListingsOKApplicationJSON) getListingsRes() {}
+
 type GetPingOK struct {
 	Status string `json:"status"`
 }
@@ -14,4 +35,164 @@ func (s *GetPingOK) GetStatus() string {
 // SetStatus sets the value of Status.
 func (s *GetPingOK) SetStatus(val string) {
 	s.Status = val
+}
+
+// Ref: #/components/schemas/Listing
+type Listing struct {
+	ID         string    `json:"id"`
+	Brand      string    `json:"brand"`
+	Model      string    `json:"model"`
+	Year       int       `json:"year"`
+	MileageKm  int       `json:"mileage_km"`
+	Title      OptString `json:"title"`
+	Price      float64   `json:"price"`
+	City       string    `json:"city"`
+	Negotiable bool      `json:"negotiable"`
+	Photos     []string  `json:"photos"`
+}
+
+// GetID returns the value of ID.
+func (s *Listing) GetID() string {
+	return s.ID
+}
+
+// GetBrand returns the value of Brand.
+func (s *Listing) GetBrand() string {
+	return s.Brand
+}
+
+// GetModel returns the value of Model.
+func (s *Listing) GetModel() string {
+	return s.Model
+}
+
+// GetYear returns the value of Year.
+func (s *Listing) GetYear() int {
+	return s.Year
+}
+
+// GetMileageKm returns the value of MileageKm.
+func (s *Listing) GetMileageKm() int {
+	return s.MileageKm
+}
+
+// GetTitle returns the value of Title.
+func (s *Listing) GetTitle() OptString {
+	return s.Title
+}
+
+// GetPrice returns the value of Price.
+func (s *Listing) GetPrice() float64 {
+	return s.Price
+}
+
+// GetCity returns the value of City.
+func (s *Listing) GetCity() string {
+	return s.City
+}
+
+// GetNegotiable returns the value of Negotiable.
+func (s *Listing) GetNegotiable() bool {
+	return s.Negotiable
+}
+
+// GetPhotos returns the value of Photos.
+func (s *Listing) GetPhotos() []string {
+	return s.Photos
+}
+
+// SetID sets the value of ID.
+func (s *Listing) SetID(val string) {
+	s.ID = val
+}
+
+// SetBrand sets the value of Brand.
+func (s *Listing) SetBrand(val string) {
+	s.Brand = val
+}
+
+// SetModel sets the value of Model.
+func (s *Listing) SetModel(val string) {
+	s.Model = val
+}
+
+// SetYear sets the value of Year.
+func (s *Listing) SetYear(val int) {
+	s.Year = val
+}
+
+// SetMileageKm sets the value of MileageKm.
+func (s *Listing) SetMileageKm(val int) {
+	s.MileageKm = val
+}
+
+// SetTitle sets the value of Title.
+func (s *Listing) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetPrice sets the value of Price.
+func (s *Listing) SetPrice(val float64) {
+	s.Price = val
+}
+
+// SetCity sets the value of City.
+func (s *Listing) SetCity(val string) {
+	s.City = val
+}
+
+// SetNegotiable sets the value of Negotiable.
+func (s *Listing) SetNegotiable(val bool) {
+	s.Negotiable = val
+}
+
+// SetPhotos sets the value of Photos.
+func (s *Listing) SetPhotos(val []string) {
+	s.Photos = val
+}
+
+// NewOptString returns new OptString with value set to v.
+func NewOptString(v string) OptString {
+	return OptString{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptString is optional string.
+type OptString struct {
+	Value string
+	Set   bool
+}
+
+// IsSet returns true if OptString was set.
+func (o OptString) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptString) Reset() {
+	var v string
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptString) SetTo(v string) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptString) Get() (v string, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
 }

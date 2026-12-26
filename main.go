@@ -6,35 +6,18 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"net/http"
 
 	"os"
 	"whereismycar/app"
-	"whereismycar/gen"
 
 	"github.com/BurntSushi/toml"
 )
-
-type handler struct{}
-
-func (h *handler) GetPing(ctx context.Context) (*gen.GetPingOK, error) {
-	return &gen.GetPingOK{}, nil
-}
 
 func main() {
 
 	if err := run(); err != nil {
 		log.Fatal(err)
 	}
-
-	//запуск сервера
-	srv, err := gen.NewServer(&handler{})
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	http.Handle("/", srv)
-	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
 func run() error {

@@ -4,9 +4,12 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net/http"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"whereismycar/gen"
 )
 
 type Config struct {
@@ -39,13 +42,16 @@ func Run(ctx context.Context, cfg Config) error {
 
 	log.Println("db: connected")
 
-	// var n int
-	// err = pool.QueryRow(ctx, "SELECT count(*) FROM schema_migrations").Scan(&n)
-	// if err != nil {
-	// 	return fmt.Errorf("count of listings: ")
-	// }
+	h := NewHandler(pool)
 
-	// log.Println("listings: ", n)
+	//запуск сервера
+	srv, err := gen.NewServer(h)
+	if err != nil {
+		return fmt.Errorf("create server: %w", err)
+	}
+
+	http.Handle("/", srv)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 
 	return nil
 }

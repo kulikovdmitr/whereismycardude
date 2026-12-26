@@ -6,5 +6,6 @@ package gen
 type OperationName = string
 
 const (
-	GetPingOperation OperationName = "GetPing"
+	GetListingsOperation OperationName = "GetListings"
+	GetPingOperation     OperationName = "GetPing"
 )

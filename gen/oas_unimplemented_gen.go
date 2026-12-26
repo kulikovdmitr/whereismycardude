@@ -13,6 +13,15 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// GetListings implements getListings operation.
+//
+// Получение списка объявлений.
+//
+// GET /listings
+func (UnimplementedHandler) GetListings(ctx context.Context) (r GetListingsRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetPing implements getPing operation.
 //
 // Проверка работы сервиса.

@@ -20,3 +20,77 @@ paths:
                   status:
                     type: string
                     example: ok
+  /listings:
+    get:
+      operationId: getListings
+      summary: "Получение списка объявлений"
+      responses:
+        '200':
+          description: Успешный get-запрос
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Listing'
+        '400':
+          description: Некорректный get-запрос
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Listing:
+      type: object
+      required:
+        - id
+        - brand
+        - model
+        - year
+        - mileage_km
+        - price
+        - city
+        - negotiable
+        - photos
+      properties:
+        id:
+          type: string
+          example: "1"
+        brand:
+          type: string
+          example: "Toyota"
+        model:
+          type: string
+          example: "Camry"
+        year:
+          type: integer
+          example: 2020
+        mileage_km:
+          type: integer
+          example: 50000
+        title:
+          type: string
+          example: "Продам машину"
+        price:
+          type: number
+          example: 1000000
+        city:
+          type: string
+          example: "Москва"
+        negotiable:
+          type: boolean
+          example: true
+        photos:
+          type: array
+          items:
+            type: string
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: "Некорректный запрос"
