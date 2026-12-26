@@ -20,6 +20,7 @@ services:
     depends_on:
       - db
     restart: on-failure
+    # condition: service_completed_successfully
     volumes:
       - ./migrations:/migrations
     command: [
@@ -34,7 +35,7 @@ services:
     restart: always
     profiles: ["app"]
     depends_on:
-      - db
-      - migrate
+      migrate:
+        condition: service_completed_successfully
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/whereismycar
