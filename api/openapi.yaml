@@ -39,13 +39,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /add:
+    post:
+      operationId: addListing
+      summary: "Создание объявления"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: 
+              $ref: '#/components/schemas/NewListing'
+      responses:
+        '201':
+          description: Объявление успешно создано
+          content: 
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '400':
+          description: Ошибка валидации данных
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
 components:
   schemas:
-    Listing:
+    NewListing:
       type: object
       required:
-        - id
         - brand
         - model
         - year
@@ -55,9 +77,6 @@ components:
         - negotiable
         - photos
       properties:
-        id:
-          type: string
-          example: "1"
         brand:
           type: string
           example: "Toyota"
@@ -86,6 +105,18 @@ components:
           type: array
           items:
             type: string
+        vin:
+          type: string
+          example: "XTA210990Y2765499"
+        seller_id:
+          type: integer
+          example: 123456
+        status:
+          type: string
+          example: "expired"
+        description:
+          type: string
+          example: "Продаю отличный автомобиль. Не бит не крашен."
     Error:
       type: object
       required:
@@ -94,3 +125,13 @@ components:
         message:
           type: string
           example: "Некорректный запрос"
+
+    Listing:
+      allOf:
+        - $ref: '#/components/schemas/NewListing'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              example: 123456

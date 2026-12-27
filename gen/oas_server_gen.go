@@ -8,6 +8,12 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AddListing implements addListing operation.
+	//
+	// Создание объявления.
+	//
+	// POST /add
+	AddListing(ctx context.Context, req *NewListing) (AddListingRes, error)
 	// GetListings implements getListings operation.
 	//
 	// Получение списка объявлений.

@@ -17,6 +17,7 @@ func (s *Error) SetMessage(val string) {
 	s.Message = val
 }
 
+func (*Error) addListingRes()  {}
 func (*Error) getListingsRes() {}
 
 type GetListingsOKApplicationJSON []Listing
@@ -37,23 +38,23 @@ func (s *GetPingOK) SetStatus(val string) {
 	s.Status = val
 }
 
+// Merged schema.
 // Ref: #/components/schemas/Listing
 type Listing struct {
-	ID         string    `json:"id"`
-	Brand      string    `json:"brand"`
-	Model      string    `json:"model"`
-	Year       int       `json:"year"`
-	MileageKm  int       `json:"mileage_km"`
-	Title      OptString `json:"title"`
-	Price      float64   `json:"price"`
-	City       string    `json:"city"`
-	Negotiable bool      `json:"negotiable"`
-	Photos     []string  `json:"photos"`
-}
-
-// GetID returns the value of ID.
-func (s *Listing) GetID() string {
-	return s.ID
+	Brand       string    `json:"brand"`
+	Model       string    `json:"model"`
+	Year        int       `json:"year"`
+	MileageKm   int       `json:"mileage_km"`
+	Title       OptString `json:"title"`
+	Price       float64   `json:"price"`
+	City        string    `json:"city"`
+	Negotiable  bool      `json:"negotiable"`
+	Photos      []string  `json:"photos"`
+	Vin         OptString `json:"vin"`
+	SellerID    OptInt    `json:"seller_id"`
+	Status      OptString `json:"status"`
+	Description OptString `json:"description"`
+	ID          int       `json:"id"`
 }
 
 // GetBrand returns the value of Brand.
@@ -101,9 +102,29 @@ func (s *Listing) GetPhotos() []string {
 	return s.Photos
 }
 
-// SetID sets the value of ID.
-func (s *Listing) SetID(val string) {
-	s.ID = val
+// GetVin returns the value of Vin.
+func (s *Listing) GetVin() OptString {
+	return s.Vin
+}
+
+// GetSellerID returns the value of SellerID.
+func (s *Listing) GetSellerID() OptInt {
+	return s.SellerID
+}
+
+// GetStatus returns the value of Status.
+func (s *Listing) GetStatus() OptString {
+	return s.Status
+}
+
+// GetDescription returns the value of Description.
+func (s *Listing) GetDescription() OptString {
+	return s.Description
+}
+
+// GetID returns the value of ID.
+func (s *Listing) GetID() int {
+	return s.ID
 }
 
 // SetBrand sets the value of Brand.
@@ -149,6 +170,226 @@ func (s *Listing) SetNegotiable(val bool) {
 // SetPhotos sets the value of Photos.
 func (s *Listing) SetPhotos(val []string) {
 	s.Photos = val
+}
+
+// SetVin sets the value of Vin.
+func (s *Listing) SetVin(val OptString) {
+	s.Vin = val
+}
+
+// SetSellerID sets the value of SellerID.
+func (s *Listing) SetSellerID(val OptInt) {
+	s.SellerID = val
+}
+
+// SetStatus sets the value of Status.
+func (s *Listing) SetStatus(val OptString) {
+	s.Status = val
+}
+
+// SetDescription sets the value of Description.
+func (s *Listing) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// SetID sets the value of ID.
+func (s *Listing) SetID(val int) {
+	s.ID = val
+}
+
+func (*Listing) addListingRes() {}
+
+// Ref: #/components/schemas/NewListing
+type NewListing struct {
+	Brand       string    `json:"brand"`
+	Model       string    `json:"model"`
+	Year        int       `json:"year"`
+	MileageKm   int       `json:"mileage_km"`
+	Title       OptString `json:"title"`
+	Price       float64   `json:"price"`
+	City        string    `json:"city"`
+	Negotiable  bool      `json:"negotiable"`
+	Photos      []string  `json:"photos"`
+	Vin         OptString `json:"vin"`
+	SellerID    OptInt    `json:"seller_id"`
+	Status      OptString `json:"status"`
+	Description OptString `json:"description"`
+}
+
+// GetBrand returns the value of Brand.
+func (s *NewListing) GetBrand() string {
+	return s.Brand
+}
+
+// GetModel returns the value of Model.
+func (s *NewListing) GetModel() string {
+	return s.Model
+}
+
+// GetYear returns the value of Year.
+func (s *NewListing) GetYear() int {
+	return s.Year
+}
+
+// GetMileageKm returns the value of MileageKm.
+func (s *NewListing) GetMileageKm() int {
+	return s.MileageKm
+}
+
+// GetTitle returns the value of Title.
+func (s *NewListing) GetTitle() OptString {
+	return s.Title
+}
+
+// GetPrice returns the value of Price.
+func (s *NewListing) GetPrice() float64 {
+	return s.Price
+}
+
+// GetCity returns the value of City.
+func (s *NewListing) GetCity() string {
+	return s.City
+}
+
+// GetNegotiable returns the value of Negotiable.
+func (s *NewListing) GetNegotiable() bool {
+	return s.Negotiable
+}
+
+// GetPhotos returns the value of Photos.
+func (s *NewListing) GetPhotos() []string {
+	return s.Photos
+}
+
+// GetVin returns the value of Vin.
+func (s *NewListing) GetVin() OptString {
+	return s.Vin
+}
+
+// GetSellerID returns the value of SellerID.
+func (s *NewListing) GetSellerID() OptInt {
+	return s.SellerID
+}
+
+// GetStatus returns the value of Status.
+func (s *NewListing) GetStatus() OptString {
+	return s.Status
+}
+
+// GetDescription returns the value of Description.
+func (s *NewListing) GetDescription() OptString {
+	return s.Description
+}
+
+// SetBrand sets the value of Brand.
+func (s *NewListing) SetBrand(val string) {
+	s.Brand = val
+}
+
+// SetModel sets the value of Model.
+func (s *NewListing) SetModel(val string) {
+	s.Model = val
+}
+
+// SetYear sets the value of Year.
+func (s *NewListing) SetYear(val int) {
+	s.Year = val
+}
+
+// SetMileageKm sets the value of MileageKm.
+func (s *NewListing) SetMileageKm(val int) {
+	s.MileageKm = val
+}
+
+// SetTitle sets the value of Title.
+func (s *NewListing) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetPrice sets the value of Price.
+func (s *NewListing) SetPrice(val float64) {
+	s.Price = val
+}
+
+// SetCity sets the value of City.
+func (s *NewListing) SetCity(val string) {
+	s.City = val
+}
+
+// SetNegotiable sets the value of Negotiable.
+func (s *NewListing) SetNegotiable(val bool) {
+	s.Negotiable = val
+}
+
+// SetPhotos sets the value of Photos.
+func (s *NewListing) SetPhotos(val []string) {
+	s.Photos = val
+}
+
+// SetVin sets the value of Vin.
+func (s *NewListing) SetVin(val OptString) {
+	s.Vin = val
+}
+
+// SetSellerID sets the value of SellerID.
+func (s *NewListing) SetSellerID(val OptInt) {
+	s.SellerID = val
+}
+
+// SetStatus sets the value of Status.
+func (s *NewListing) SetStatus(val OptString) {
+	s.Status = val
+}
+
+// SetDescription sets the value of Description.
+func (s *NewListing) SetDescription(val OptString) {
+	s.Description = val
+}
+
+// NewOptInt returns new OptInt with value set to v.
+func NewOptInt(v int) OptInt {
+	return OptInt{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt is optional int.
+type OptInt struct {
+	Value int
+	Set   bool
+}
+
+// IsSet returns true if OptInt was set.
+func (o OptInt) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt) Reset() {
+	var v int
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt) SetTo(v int) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt) Get() (v int, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt) Or(d int) int {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
 }
 
 // NewOptString returns new OptString with value set to v.

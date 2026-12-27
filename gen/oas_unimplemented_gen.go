@@ -13,6 +13,15 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AddListing implements addListing operation.
+//
+// Создание объявления.
+//
+// POST /add
+func (UnimplementedHandler) AddListing(ctx context.Context, req *NewListing) (r AddListingRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetListings implements getListings operation.
 //
 // Получение списка объявлений.

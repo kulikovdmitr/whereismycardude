@@ -3,7 +3,6 @@ package app
 import (
 	"context"
 	"fmt"
-	"strconv"
 	"whereismycar/gen"
 )
 
@@ -26,17 +25,16 @@ func (h *handler) GetListings(ctx context.Context) (gen.GetListingsRes, error) {
 	for rows.Next() {
 
 		var (
-			item gen.Listing
-			id int64
+			item  gen.Listing
+			id    int64
 			price int
 		)
 
-
-		 if err := rows.Scan(&id, &item.Brand, &item.Model, &item.Year, &item.MileageKm, &price, &item.City); err != nil {
+		if err := rows.Scan(&id, &item.Brand, &item.Model, &item.Year, &item.MileageKm, &price, &item.City); err != nil {
 			return nil, fmt.Errorf("ошибка чтения строки: %w", err)
 		}
 
-		item.ID = strconv.FormatInt(id, 10)
+		item.ID = int(id)
 		item.Price = float64(price)
 		item.Photos = []string{} //заглушка
 		items = append(items, item)
